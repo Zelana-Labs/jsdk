@@ -17,10 +17,27 @@
   },
   "license": "ISC",
   "author": "",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "workspaces": [
+    "packages/*"
+  ],
+ "scripts": {
+    "test": "pnpm -r test",
+    "test:all": "ts-node scripts/test-all.ts",
+    "test:sdk": "pnpm --filter @zelana/sdk test",
+    "test:accounts": "pnpm --filter @zelana/account test",
+    "test:transactions": "pnpm --filter @zelana/transactions test",
+    "build": "pnpm -r build",
+    "build:all": "tsc --build packages/*/tsconfig.json",
+    "build:sdk": "pnpm --filter @zelana/sdk build",
+    "build:accounts": "pnpm --filter @zelana/accounts build",
+    "build:transactions": "pnpm --filter @zelana/transactions build",
+    "clean": "pnpm -r clean && rm -rf dist",
+    "clean:all": "pnpm -r exec rm -rf dist node_modules && rm -rf node_modules",
+    "dev": "pnpm -r --parallel dev"
   },
   "devDependencies": {
+    "@types/node": "^25.0.3",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
 }
